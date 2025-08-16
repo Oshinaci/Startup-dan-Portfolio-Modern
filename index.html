@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Startup & Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-elev: #12151a;
+      --text: #e6eaf2;
+      --muted: #a8b0be;
+      --brand: #4f46e5;
+      --brand-2: #22d3ee;
+      --stroke: #1f2430;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    :root.light {
+      --bg: #f7f8fb;
+      --bg-elev: #ffffff;
+      --text: #0f172a;
+      --muted: #52607a;
+      --brand: #4338ca;
+      --brand-2: #0891b2;
+      --stroke: #e6e9ef;
+      --shadow: 0 12px 40px rgba(2,6,23,.12);
+    }
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--stroke);
+      box-shadow: var(--shadow);
+    }
+    h1 {
+      font-size: 1.3rem;
+      font-weight: bold;
+    }
+    .theme-toggle {
+      position: relative;
+      width: 60px;
+      height: 30px;
+      background: var(--stroke);
+      border-radius: 30px;
+      cursor: pointer;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      transition: background 0.3s ease;
+    }
+    .toggle-circle {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: var(--bg-elev);
+      border-radius: 50%;
+      top: 2px;
+      left: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: left 0.3s ease, transform 0.3s ease, background 0.3s ease;
+    }
+    :root.light .toggle-circle {
+      left: 32px;
+      transform: rotate(180deg);
+    }
+    .section {
+      padding: 3rem 2rem;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Profile */
+    .profile {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+      background: var(--bg-elev);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+    .profile img {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--brand);
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .profile img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    }
+    .about {
+      flex: 1;
+    }
+    .about h2 {
+      margin-top: 0;
+      font-size: 1.5rem;
+    }
+    .about p {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+    /* Skills */
+    .board {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .chip {
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      background: var(--bg-elev);
+      border: 1px solid var(--stroke);
+      font-weight: bold;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+    .chip:hover {
+      transform: translateY(-3px);
+      background: var(--brand);
+      color: white;
+    }
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .project-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--stroke);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+    }
+    .project-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .project-info {
+      padding: 1rem;
+    }
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    /* Contact */
+    .wa-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #25D366;
+      color: white;
+      font-weight: bold;
+      padding: 0.8rem 1.2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+    .wa-button:hover {
+      transform: scale(1.05);
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      border-top: 1px solid var(--stroke);
+      margin-top: 2rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Startup & Portfolio</h1>
+    <button id="themeToggle" class="theme-toggle">
+      <div class="toggle-circle" id="themeIcon">🌙</div>
+    </button>
+  </header>  <main>
+    <section class="section profile">
+      <img src="https://via.placeholder.com/160" alt="Foto Profil">
+      <div class="about">
+        <h2>Tentang Saya</h2>
+        <p>Saya adalah seorang pengembang web yang fokus membangun aplikasi modern dengan performa tinggi dan desain menarik. Passion saya adalah menggabungkan teknologi dan kreativitas untuk menciptakan pengalaman digital yang bermanfaat.</p>
+        <div class="board">
+          <div class="chip">📄 HTML</div>
+          <div class="chip">🎨 CSS</div>
+          <div class="chip">⚡ JavaScript</div>
+          <div class="chip">⚛️ React</div>
+          <div class="chip">🌿 Node.js</div>
+          <div class="chip">🐘 PostgreSQL</div>
+        </div>
+      </div>
+    </section><section class="section" id="projects">
+  <h2>Proyek Terpilih</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <img src="https://via.placeholder.com/600x400" alt="Proyek 1">
+      <div class="project-info">
+        <div class="project-title">SaaS Analytics Dashboard</div>
+        <div class="project-desc">Platform analitik modern untuk bisnis dengan visualisasi data interaktif.</div>
+      </div>
+    </div>
+    <div class="project-card">
+      <img src="https://via.placeholder.com/600x400" alt="Proyek 2">
+      <div class="project-info">
+        <div class="project-title">Headless eCommerce</div>
+        <div class="project-desc">Toko online cepat dan fleksibel dengan Next.js, Stripe, dan CMS headless.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <h2>Hubungi Saya</h2>
+  <a class="wa-button" href="https://wa.me/6282124643404?text=Halo!%20Saya%20tertarik%20dengan%20jasa%20Anda." target="_blank">💬 WhatsApp</a>
+</section>
+
+  </main>  <footer>
+    © 2025 All Rights Reserved
+  </footer>  <script>
+    const root = document.documentElement;
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme) {
+      root.classList.toggle('light', savedTheme === 'light');
+    }
+    updateThemeIcon();
+
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      root.classList.toggle('light');
+      localStorage.setItem('theme', root.classList.contains('light') ? 'light' : 'dark');
+      updateThemeIcon();
+    });
+
+    function updateThemeIcon(){
+      const icon = document.getElementById('themeIcon');
+      icon.textContent = root.classList.contains('light') ? '🌞' : '🌙';
+    }
+
+    // Scroll reveal animation
+    const sections = document.querySelectorAll('.section');
+    const revealOnScroll = () => {
+      const triggerBottom = window.innerHeight * 0.85;
+      sections.forEach(sec => {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top < triggerBottom) {
+          sec.classList.add('visible');
+        }
+      });
+    };
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+  </script></body>
+</html>
